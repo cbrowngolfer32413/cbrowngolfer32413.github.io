@@ -34,6 +34,11 @@
   btn.href = href;
   btn.hidden = false;
   location.href = href;
+  // Once Mail takes focus, close this tab so it doesn't sit beside Mail.
+  var closeMe = function () { setTimeout(function () { window.close(); }, 300); };
+  window.addEventListener("blur", closeMe, { once: true });
+  document.addEventListener("visibilitychange", function () { if (document.hidden) closeMe(); });
+  setTimeout(function () { window.close(); }, 2500);
 })();
 </script>
 </body>
